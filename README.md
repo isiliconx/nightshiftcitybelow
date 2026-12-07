@@ -2,7 +2,9 @@
 
 An interactive, procedural 3D cutaway of Mercer Street, from its nighttime storefronts to the subway tunnels below.
 
-**Live site:** https://isiliconx.github.io/nightshiftcitybelow/
+**Site URL:** https://isiliconx.github.io/nightshiftcitybelow/
+
+To activate deployment, set the repository’s Pages source to **GitHub Actions** under **Settings → Pages**. After that, pushes to `main` deploy automatically.
 
 ## Run locally
 
