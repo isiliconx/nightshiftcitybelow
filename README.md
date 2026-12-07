@@ -12,7 +12,7 @@ With Node.js 18 or newer, run:
 npm start
 ```
 
-Then open http://localhost:3000. The site has no package dependencies to install. Three.js and the fonts are bundled in `vendor/`. The geometry, textures, signs, lights, crowds, trains, and vehicles are generated in the browser.
+Then open http://localhost:3000. There are no package dependencies to install. Three.js and the fonts are bundled in `vendor/`. The geometry, textures, signs, lights, crowds, trains, and vehicles are generated in the browser.
 
 ## Controls
 
@@ -21,4 +21,4 @@ Then open http://localhost:3000. The site has no package dependencies to install
 - Use the playback button and timeline to pause or scrub the 64-second loop.
 - Focus the scene and use the arrow keys to orbit or `+` and `-` to zoom.
 
-The included GitHub Actions workflow deploys updates to GitHub Pages whenever `main` changes.
+The GitHub Actions workflow deploys changes on `main` to GitHub Pages. Download `project.zip` for a complete local copy.

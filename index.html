@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e14">
+  <meta name="description" content="An interactive night-time cutaway of Mercer Street, from the city above to the subway below.">
+  <title>Night Shift — Mercer Street</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="15" rx="4"/><path d="M6 10h12M12 3v7M8 21l2-3m6 3-2-3M9 14h.01M15 14h.01"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m3 8 9-4 9 4-9 4-9-4Zm0 4 9 4 9-4M3 16l9 4 9-4"/></symbol>
+    <symbol id="icon-street" viewBox="0 0 24 24"><path d="M4 20V9h5V4h6v7h5v9M2 20h20M11.5 8h1M11.5 12h1M11.5 16h1"/></symbol>
+    <symbol id="icon-stairs" viewBox="0 0 24 24"><path d="M3 18h5v-4h4v-4h4V6h5M3 21h18"/></symbol>
+    <symbol id="icon-deep" viewBox="0 0 24 24"><path d="M3 19v-4a9 9 0 0 1 18 0v4M2 19h20m-13-3-1 3m7-3 1 3M12 6v3"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="icon-reduce" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 5v5h5"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.5"/></symbol>
+    <symbol id="icon-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="icon-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+  <div class="app">
+    <header class="topbar">
+      <div class="identity"><span class="mark"><svg><use href="#icon-train"/></svg></span><span>NIGHT SHIFT</span></div>
+      <div class="header-controls">
+        <div class="status" id="status"><i></i><span>SIMULATION LIVE</span></div>
+        <a class="icon-button" id="source" hidden href="./project.zip" download="night-shift.zip" aria-label="Download project source" title="Download project source"><svg><use href="#icon-download"/></svg></a>
+        <button class="icon-button fullscreen" id="fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen"><svg><use href="#icon-expand"/></svg></button>
+      </div>
+    </header>
+    <main class="main">
+      <div id="viewport" tabindex="0" aria-label="Interactive 3D city cutaway. Drag or use arrow keys to orbit, and use scroll or plus and minus to zoom." role="region">
+        <div class="loading" id="loading" role="status"><span></span> BUILDING MERCER STREET</div>
+      </div>
+      <aside class="sidebar">
+        <div class="intro">
+          <div class="location"><span></span> MERCER STREET</div>
+          <h1>City<br>Below<span>.</span></h1>
+          <p>A city block after dark, from the street to the tunnels beneath it.</p>
+        </div>
+        <nav class="levels" aria-label="Explore levels">
+          <h2>EXPLORE LEVELS</h2>
+          <button class="level active" data-level="overview" aria-pressed="true"><span class="level-icon"><svg><use href="#icon-layers"/></svg></span><span class="level-name">Overview</span><svg class="level-arrow"><use href="#icon-arrow"/></svg></button>
+          <button class="level" data-level="street" aria-pressed="false"><span class="level-icon amber"><svg><use href="#icon-street"/></svg></span><span class="level-name">Street</span><span class="level-code">00</span></button>
+          <button class="level" data-level="hall" aria-pressed="false"><span class="level-icon aqua"><svg><use href="#icon-stairs"/></svg></span><span class="level-name">Ticket hall</span><span class="level-code">−01</span></button>
+          <button class="level" data-level="platform" aria-pressed="false"><span class="level-icon blue"><svg><use href="#icon-train"/></svg></span><span class="level-name">Platforms</span><span class="level-code">−02</span></button>
+          <button class="level" data-level="deep" aria-pressed="false"><span class="level-icon lilac"><svg><use href="#icon-deep"/></svg></span><span class="level-name">Lower line</span><span class="level-code">−03</span></button>
+        </nav>
+      </aside>
+      <div class="view-tools">
+        <span class="view-hint mouse-hint"><svg><use href="#icon-orbit"/></svg> DRAG TO ORBIT</span>
+        <span class="view-hint mouse-hint"><svg><use href="#icon-mouse"/></svg> SCROLL TO ZOOM</span>
+        <span class="view-hint touch-hint"><svg><use href="#icon-orbit"/></svg> DRAG / PINCH</span>
+        <button class="icon-button" id="reset" title="Reset camera" aria-label="Reset camera"><svg><use href="#icon-reset"/></svg></button>
+      </div>
+    </main>
+    <footer class="transport">
+      <button class="play-button" id="play" aria-label="Pause simulation" title="Pause simulation"><svg><use href="#icon-pause"/></svg></button>
+      <div class="time" id="time">00:18</div>
+      <div class="track">
+        <div class="track-fill"></div>
+        <div class="track-ticks" aria-hidden="true"></div>
+        <input id="timeline" type="range" min="0" max="64" step="0.05" value="18" aria-label="Simulation time">
+      </div>
+      <div class="duration">01:04</div>
+      <div class="loop-label"><svg><use href="#icon-reset"/></svg> <span>LOOP</span></div>
+    </footer>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
